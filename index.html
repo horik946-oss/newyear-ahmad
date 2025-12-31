@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Ahmad</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle, #ff9a9e, #fad0c4);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 25px;
+}
+
+.active {
+    display: block;
+    animation: fade 1.2s ease-in-out;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #e75480;
+    cursor: pointer;
+    margin-top: 35px;
+}
+
+button:hover {
+    background: #ffe6ee;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: explode 1.5s infinite;
+}
+
+@keyframes explode {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(25); opacity: 0; }
+}
+
+/* Countdown */
+#countdown {
+    font-size: 28px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>🌸 Open With a Smile 🌸</h1>
+    <p>
+        Hey Ahmad ❤️<br><br>
+        Before this year ends,<br>
+        I want you to smile…<br><br>
+        Because in Chichawatni,<br>
+        Ayesha is thinking about you 💕
+    </p>
+
+    <div id="countdown"></div>
+
+    <button onclick="startLove(2)">Open My Heart 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>🎆 Happy New Year Ahmad 🎆</h1>
+    <p>
+        Happy New Year, Ahmad ❤️<br><br>
+        Distance between Chichawatni and Karachi  
+        could never weaken what we have.<br><br>
+        Thank you for loving me from afar,  
+        for staying when meeting wasn’t possible,  
+        and for being my calm in chaos.<br><br>
+        When the clock strikes 12 in Karachi,  
+        remember… my heart celebrates YOU.
+    </p>
+    <button onclick="nextPage(3)">One Last Page 💌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>🤍 Thank You 🤍</h1>
+    <p>
+        Thank you for your patience.<br>
+        Thank you for your honesty.<br>
+        Thank you for choosing us.<br><br>
+        New year, new dreams,<br>
+        but the same wish…<br><br>
+        A future with you 💫
+    </p>
+    <h3>— Yours, Ayesha 💕</h3>
+</div>
+
+<script>
+function startLove(page) {
+    nextPage(page);
+    createFireworks();
+}
+
+function nextPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + page).classList.add('active');
+}
+
+// Fireworks
+function createFireworks() {
+    setInterval(() => {
+        const firework = document.createElement("div");
+        firework.className = "firework";
+        firework.style.left = Math.random() * window.innerWidth + "px";
+        firework.style.top = Math.random() * window.innerHeight + "px";
+        firework.style.background = `hsl(${Math.random()*360},100%,75%)`;
+        document.body.appendChild(firework);
+        setTimeout(() => firework.remove(), 1500);
+    }, 300);
+}
+
+// Countdown Timer (Pakistan Time)
+const newYear = new Date("January 1, 2026 00:00:00 GMT+0500").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = newYear - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+        `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s to New Year`;
+}, 1000);
+</script>
+
+</body>
+</html>
